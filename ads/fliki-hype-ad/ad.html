@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fliki Hype Ad</title>
+<!--
+  Vertical 1080x1920 motion-graphics ad. Every frame is a pure function of time:
+  render.js calls window.renderAt(seconds) and screenshots the page.
+  Cue times below are voiceover times (from the ElevenLabs word timings); T() adds the lead-in offset.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05050a}
+body{font-family:'Inter Display','Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.cx{position:absolute;left:0;right:0;text-align:center}
+.blk{font-weight:900;letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+.grad{background:linear-gradient(95deg,#a78bfa 0%,#f472b6 50%,#fb923c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gradc{background:linear-gradient(95deg,#67e8f9,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gradf{background:linear-gradient(95deg,#fde047,#fb923c 55%,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.16);border-radius:44px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.12)}
+.w{display:inline-block;opacity:0;will-change:transform}
+.emoji{font-family:'Noto Color Emoji',sans-serif;line-height:1}
+.mono{font-family:'JetBrains Mono',monospace}
+
+#bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#140e30 0%,#05050a 70%)}
+.blob{position:absolute;width:950px;height:950px;border-radius:50%;filter:blur(160px)}
+#gridbg{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:90px 90px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 72%)}
+#tint{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,30,80,.45),transparent 70%);opacity:0}
+#stage{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;transform-origin:50% 45%}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.72) 100%);pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.dot{position:absolute;border-radius:50%;background:#fff}
+
+/* feed (scene 1) */
+.card{height:720px;margin-bottom:40px;padding:30px;border-radius:40px}
+.bar{border-radius:14px;background:rgba(255,255,255,.35)}
+
+/* tiles (scene 2) */
+.tile{padding:40px 30px;text-align:center}
+.tnum{font-size:300px;font-weight:900;line-height:.9;letter-spacing:-.06em}
+.tlabel{font-size:58px;font-weight:900;letter-spacing:.06em;margin-top:6px}
+
+/* rows (scene 3) */
+.row{position:absolute;left:60px;width:960px;height:230px;display:flex;align-items:center;padding:0 50px;gap:40px;opacity:0}
+.row .ico{font-size:130px}
+.row .rt{font-size:116px;font-weight:900;letter-spacing:-.045em}
+.strike{position:absolute;left:30px;top:50%;height:16px;margin-top:-8px;width:0;border-radius:8px;background:#ff2a55;box-shadow:0 0 30px #ff2a55,0 0 60px rgba(255,42,85,.6)}
+
+/* phones */
+.phone{position:absolute;width:500px;height:1000px;border-radius:66px;background:#0b0b12;padding:14px;box-shadow:0 0 0 3px rgba(255,255,255,.2),0 50px 120px rgba(0,0,0,.65),0 0 140px rgba(139,92,246,.4);transform-origin:0 0}
+.screen{position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden}
+.notch{position:absolute;top:18px;left:50%;width:130px;height:36px;margin-left:-65px;background:#000;border-radius:20px;z-index:9}
+.ray{position:absolute;top:-200px;width:140px;height:1400px;background:linear-gradient(rgba(255,255,255,.22),transparent 70%);transform-origin:50% 0}
+.bub{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.handle{position:absolute;top:80px;left:34px;font-size:26px;font-weight:700;opacity:.85}
+.prog{position:absolute;bottom:40px;left:34px;right:34px;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.prog i{display:block;height:100%;width:0;border-radius:4px;background:#fff}
+.scap{position:absolute;left:30px;right:30px;text-align:center;font-weight:900;letter-spacing:-.03em;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.yl{color:#fde047}
+
+/* pills */
+.pill{position:absolute;height:124px;padding:0 40px 0 26px;border-radius:62px;display:flex;align-items:center;gap:22px;font-size:54px;font-weight:800;opacity:0;white-space:nowrap}
+.chk{width:68px;height:68px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#052e16}
+
+/* voice cards (scene 5) */
+.vcard{height:140px;margin-bottom:20px;border-radius:36px;display:flex;align-items:center;padding:0 36px;gap:30px}
+.avatar{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px}
+.vname{font-size:48px;font-weight:800;letter-spacing:-.02em}
+.vtag{font-size:32px;font-weight:600;opacity:.6;margin-top:4px}
+.wbar{display:inline-block;width:12px;margin:0 4px;border-radius:6px;background:linear-gradient(#67e8f9,#a78bfa);vertical-align:middle}
+.chip{position:absolute;padding:20px 36px;border-radius:60px;font-size:50px;font-weight:800;white-space:nowrap;opacity:0;font-family:'Inter Display','Inter','WenQuanYi Zen Hei','IPAGothic','DejaVu Sans','FreeSans',sans-serif}
+
+.label{position:absolute;padding:16px 34px;border-radius:40px;background:#fff;color:#0b0b12;font-size:40px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="blob" id="b1" style="background:#7c3aed"></div>
+  <div class="blob" id="b2" style="background:#db2777"></div>
+  <div class="blob" id="b3" style="background:#0891b2"></div>
+  <div class="blob" id="b4" style="background:#f97316"></div>
+  <div id="gridbg"></div>
+  <div id="tint"></div>
+  <div id="dots"></div>
+</div>
+
+<div id="stage">
+
+  <!-- S1: STOP SCROLLING -->
+  <div class="scene" id="s1">
+    <div id="feed" class="abs" style="left:90px;width:900px;top:0"></div>
+    <div id="feedDim" class="abs" style="inset:0;background:#05050a;opacity:0"></div>
+    <div id="hand" class="cx emoji" style="top:330px;font-size:300px;opacity:0">✋</div>
+    <div class="cx blk" style="top:720px;font-size:300px;height:280px">
+      <div id="stopR" class="cx" style="top:0;color:#ff2a55;mix-blend-mode:screen;opacity:0">STOP</div>
+      <div id="stopC" class="cx" style="top:0;color:#00e5ff;mix-blend-mode:screen;opacity:0">STOP</div>
+      <div id="stopW" class="cx" style="top:0;opacity:0">STOP</div>
+    </div>
+    <div id="scrollW" class="cx blk grad" style="top:1020px;font-size:158px;opacity:0;padding:0 20px">SCROLLING.</div>
+  </div>
+
+  <!-- S2: one paragraph, zero cameras -->
+  <div class="scene" id="s2">
+    <div class="cx" style="top:290px;font-size:96px;font-weight:800;line-height:1.08;letter-spacing:-.035em;padding:0 60px">
+      <span class="w" data-t="1.52">What</span> <span class="w" data-t="1.68">if</span> <span class="w" data-t="1.84">making</span> <span class="w" data-t="2.16">a</span><br>
+      <span class="w grad" data-t="2.44">whole</span> <span class="w grad" data-t="2.64">video</span> <span class="w" data-t="3.12">took…</span>
+    </div>
+    <div class="abs glass tile" id="tileA" style="left:70px;top:620px;width:450px;height:640px;opacity:0">
+      <div class="tnum grad">1</div>
+      <div class="tlabel">PARAGRAPH</div>
+      <div style="margin:44px auto 0;width:300px;height:190px;border-radius:24px;background:#fff;padding:26px 28px;text-align:left">
+        <div class="docl" style="height:16px;border-radius:8px;background:#c4b5fd;margin-bottom:16px;width:0"></div>
+        <div class="docl" style="height:16px;border-radius:8px;background:#e5e7eb;margin-bottom:16px;width:0"></div>
+        <div class="docl" style="height:16px;border-radius:8px;background:#e5e7eb;margin-bottom:16px;width:0"></div>
+        <div class="docl" style="height:16px;border-radius:8px;background:#e5e7eb;width:0"></div>
+      </div>
+    </div>
+    <div class="abs glass tile" id="tileB" style="left:560px;top:620px;width:450px;height:640px;opacity:0">
+      <div class="tnum">0</div>
+      <div class="tlabel">CAMERAS</div>
+      <div style="position:relative;margin:30px auto 0;width:230px;height:210px">
+        <div class="emoji" style="font-size:190px;position:absolute;left:20px;top:10px">📷</div>
+        <div id="camSlash" style="position:absolute;left:-10px;top:100px;height:22px;width:0;border-radius:11px;background:#ff2a55;transform:rotate(-38deg);transform-origin:50% 50%;box-shadow:0 0 30px #ff2a55"></div>
+      </div>
+    </div>
+    <div class="cx" style="top:1320px;font-size:64px;font-weight:800;letter-spacing:-.02em">
+      <span class="w" data-t="4.64">and</span> <span class="w gradf" data-t="4.96">zero</span> <span class="w gradf" data-t="5.36">cameras?</span>
+    </div>
+  </div>
+
+  <!-- S3: no filming / editing / face -->
+  <div class="scene" id="s3">
+    <div class="cx" id="forget" style="top:330px;font-size:60px;font-weight:800;letter-spacing:.14em;opacity:0;color:rgba(255,255,255,.75)">FORGET ABOUT</div>
+    <div class="row glass" id="r1" style="top:500px"><div class="ico emoji">🎥</div><div class="rt">NO FILMING</div><div class="strike" id="k1"></div></div>
+    <div class="row glass" id="r2" style="top:780px"><div class="ico emoji">✂️</div><div class="rt">NO EDITING</div><div class="strike" id="k2"></div></div>
+    <div class="row glass" id="r3" style="top:1060px"><div class="ico emoji">🙈</div><div class="rt">NO FACE</div><div class="strike" id="k3"></div></div>
+  </div>
+
+  <!-- S4: type your idea -->
+  <div class="scene" id="s4">
+    <div class="cx blk" style="top:215px;font-size:108px;line-height:.98">
+      <span class="w" data-t="9.68">Just</span> <span class="w" data-t="9.84">type</span><br><span class="w" data-t="10.08">your</span> <span class="w" data-t="10.36">idea</span><br><span class="w" data-t="10.68">into</span> <span class="w grad" data-t="10.88" style="text-transform:none;padding-right:8px">Fliki</span>
+    </div>
+    <div class="abs glass" id="editor" style="left:80px;top:590px;width:920px;height:560px;opacity:0;background:linear-gradient(160deg,rgba(20,18,40,.92),rgba(12,10,24,.92))">
+      <div style="height:90px;border-bottom:2px solid rgba(255,255,255,.1);display:flex;align-items:center;padding:0 36px;gap:16px">
+        <i style="width:24px;height:24px;border-radius:50%;background:#ff5f57"></i><i style="width:24px;height:24px;border-radius:50%;background:#febc2e"></i><i style="width:24px;height:24px;border-radius:50%;background:#28c840"></i>
+        <span class="mono" style="margin-left:24px;font-size:30px;opacity:.55">my-video-idea.txt</span>
+      </div>
+      <div id="typed" class="mono" style="font-size:56px;line-height:1.38;padding:40px 50px;font-weight:500"></div>
+    </div>
+    <div class="abs" id="genBtn" style="left:220px;top:1230px;width:640px;height:150px;border-radius:75px;background:linear-gradient(90deg,#8b5cf6,#ec4899);font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:18px;opacity:0;letter-spacing:-.02em"><span class="emoji" style="font-size:58px">✨</span>Generate video</div>
+  </div>
+
+  <!-- S5: voices + languages -->
+  <div class="scene" id="s5">
+    <div id="v1" class="abs" style="inset:0">
+      <div class="cx blk" style="top:290px;font-size:120px">
+        <span class="w" data-t="11.64">Pick</span> <span class="w" data-t="11.76">a</span> <span class="w gradc" data-t="12.04">voice</span>
+      </div>
+      <div class="abs" style="left:120px;top:470px;width:840px;height:460px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)">
+        <div id="vlist" class="abs" style="left:0;right:0;top:0"></div>
+      </div>
+      <div class="cx" id="wave" style="top:960px;height:170px;line-height:170px"></div>
+      <div class="cx blk" style="top:1180px;font-size:104px;line-height:1">
+        <span class="w gradc" data-t="12.56">Thousands</span><br><span class="w" data-t="13.04">of</span> <span class="w" data-t="13.2">AI</span> <span class="w" data-t="13.44">voices</span>
+      </div>
+    </div>
+    <div id="v2" class="abs" style="inset:0;opacity:0">
+      <div id="chips"></div>
+      <div class="cx" style="top:520px;font-size:64px;font-weight:800;letter-spacing:.12em;opacity:.8"><span class="w" data-t="13.96">IN</span> <span class="w" data-t="14.08">OVER</span></div>
+      <div class="cx blk grad" id="count" style="top:600px;font-size:340px;line-height:1;padding:0 20px">0</div>
+      <div class="cx blk" style="top:950px;font-size:112px"><span class="w" data-t="14.64">languages</span></div>
+    </div>
+  </div>
+
+  <!-- S6: BOOM -> finished video -->
+  <div class="scene" id="s6">
+    <div id="ring1" class="abs" style="left:290px;top:650px;width:500px;height:500px;border-radius:50%;border:16px solid #fde047;opacity:0"></div>
+    <div id="ring2" class="abs" style="left:290px;top:650px;width:500px;height:500px;border-radius:50%;border:10px solid #f472b6;opacity:0"></div>
+    <div id="burst"></div>
+    <div class="cx" style="top:760px;font-size:96px;font-weight:800"><span class="w" id="andW" data-t="15.6">and</span></div>
+    <div id="heroPhone" class="phone" style="left:290px;top:380px;opacity:0"></div>
+    <div id="boom" class="cx blk gradf" style="top:760px;font-size:290px;opacity:0;padding:0 20px">BOOM</div>
+    <div class="pill glass" id="p1" style="left:30px;top:560px"><div class="emoji" style="font-size:60px">🎬</div>Visuals<div class="chk">✓</div></div>
+    <div class="pill glass" id="p2" style="left:615px;top:820px"><div class="emoji" style="font-size:60px">🎵</div>Music<div class="chk">✓</div></div>
+    <div class="pill glass" id="p3" style="left:30px;top:1080px"><div class="emoji" style="font-size:60px">💬</div>Captions<div class="chk">✓</div></div>
+    <div class="cx" style="top:1420px"><div id="done" style="display:inline-block;padding:14px 60px;border-radius:40px;background:#22c55e;color:#04210f;font-size:120px;font-weight:900;letter-spacing:-.04em;opacity:0;box-shadow:0 0 80px rgba(34,197,94,.6)">DONE ✓</div></div>
+  </div>
+
+  <!-- S7: use cases + minutes not days -->
+  <div class="scene" id="s7">
+    <div id="pgrid" class="abs" style="inset:0;transform-origin:50% 45%"></div>
+    <div id="stopwatch" class="cx emoji" style="top:400px;font-size:170px;opacity:0">⏱️</div>
+    <div class="cx blk" style="top:650px;font-size:158px">
+      <span class="w" data-t="22.84">In</span> <span class="w grad" data-t="23.04">minutes,</span>
+    </div>
+    <div class="cx blk" style="top:860px;font-size:158px">
+      <span class="w" data-t="23.72">not</span> <span class="w" data-t="24.04" style="position:relative">days.<i id="dayStrike" style="position:absolute;left:-10px;top:46%;height:20px;width:0;border-radius:10px;background:#ff2a55;box-shadow:0 0 30px #ff2a55"></i></span>
+    </div>
+  </div>
+
+  <!-- S8: CTA -->
+  <div class="scene" id="s8">
+    <div id="ctaGlow" class="abs" style="left:90px;top:420px;width:900px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,72,153,.55),rgba(139,92,246,.25),transparent);filter:blur(30px)"></div>
+    <div id="sparks"></div>
+    <div class="cx" style="top:420px;font-size:110px;font-weight:800;letter-spacing:.08em"><span class="w" data-t="24.64">TRY</span></div>
+    <div id="logo" class="cx" style="top:520px;font-size:340px;font-weight:900;letter-spacing:-.06em;line-height:1;opacity:0"><span class="grad" style="padding:0 30px">Fliki</span></div>
+    <div class="cx" style="top:930px"><div id="free" style="display:inline-block;padding:6px 56px 14px;border-radius:30px;background:#fde047;color:#111;font-size:140px;font-weight:900;letter-spacing:-.04em;opacity:0">FREE</div></div>
+    <div class="cx" style="top:1180px"><div id="bio" style="position:relative;display:inline-block;padding:0 70px;height:150px;line-height:150px;border-radius:75px;background:#fff;color:#0b0b12;font-size:76px;font-weight:900;letter-spacing:-.03em;opacity:0">LINK IN BIO<i id="bioRing" style="position:absolute;inset:-6px;border-radius:80px;border:6px solid #fff;opacity:0"></i></div></div>
+    <div class="cx" id="disc" style="top:1400px;font-size:32px;font-weight:600;opacity:0;color:rgba(255,255,255,.6);padding:0 90px;line-height:1.35">Affiliate link: I may earn a commission at no extra cost to you.</div>
+  </div>
+
+</div>
+<div id="vig"></div>
+<div id="flash"></div>
+
+<script>
+const OFF = 0.35, DUR = 29.5, FPS = 30;
+const T = x => x + OFF;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, s, d) => clamp((t - s) / d);
+const lerp = (a, b, x) => a + (b - a) * x;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const ex = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const eb = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+
+/* ---------- build repeated elements ---------- */
+const GR = ['linear-gradient(135deg,#f59e0b,#ef4444)','linear-gradient(135deg,#22d3ee,#6366f1)','linear-gradient(135deg,#a3e635,#059669)','linear-gradient(135deg,#f472b6,#8b5cf6)','linear-gradient(135deg,#fde047,#f97316)','linear-gradient(135deg,#38bdf8,#0ea5e9 40%,#1e3a8a)','linear-gradient(135deg,#fb7185,#be123c)','linear-gradient(135deg,#c084fc,#4c1d95)'];
+$('feed').innerHTML = GR.concat(GR).map((g, i) => `
+  <div class="card glass">
+    <div style="display:flex;align-items:center;gap:22px"><div style="width:84px;height:84px;border-radius:50%;background:${GR[(i+3)%8]}"></div>
+      <div><div class="bar" style="width:${200+rnd(i)*120}px;height:28px"></div><div class="bar" style="margin-top:12px;width:150px;height:22px;opacity:.6"></div></div></div>
+    <div style="margin-top:30px;height:450px;border-radius:30px;background:${g}"></div>
+    <div class="bar" style="margin-top:28px;width:88%;height:26px"></div>
+    <div class="bar" style="margin-top:14px;width:${40+rnd(i+9)*30}%;height:26px;opacity:.6"></div>
+  </div>`).join('');
+
+$('dots').innerHTML = Array.from({length: 40}, (_, i) => {
+  const s = 4 + rnd(i) * 8;
+  return `<div class="dot" id="d${i}" style="width:${s}px;height:${s}px"></div>`;
+}).join('');
+
+const VOICES = [['Warm Storyteller','Narration','#f59e0b'],['Deep Documentary','Cinematic','#0ea5e9'],['Calm Teacher','Explainer','#22c55e'],['Bright Host','Podcast','#f472b6'],['Movie Trailer','Dramatic','#ef4444'],['Cozy Narrator','Stories','#a78bfa'],['Friendly Guide','Tutorial','#14b8a6'],['Energetic Creator','Shorts · Reels','#8b5cf6'],['Smooth Radio','Ads','#fb923c']];
+const SEL = 7;
+$('vlist').innerHTML = VOICES.map(([n, tag, c], i) => `
+  <div class="vcard glass" id="vc${i}"><div class="avatar" style="background:${c}"><span class="emoji">🎙️</span></div>
+  <div style="flex:1"><div class="vname">${n}</div><div class="vtag">${tag}</div></div>
+  <div class="vchk chk" style="opacity:0">✓</div></div>`).join('');
+
+$('wave').innerHTML = Array.from({length: 44}, (_, i) => `<i class="wbar" id="wb${i}"></i>`).join('');
+
+const CHIPS = [['Hello',200,320,'#8b5cf6'],['Hola',520,250,'#ec4899'],['Bonjour',860,330,'#0ea5e9'],['你好',330,440,'#f59e0b'],['Ciao',740,450,'#22c55e'],
+  ['Olá',140,820,'#ef4444'],['Hallo',940,790,'#14b8a6'],['こんにちは',190,1130,'#a855f7'],['Привет',890,1140,'#f97316'],
+  ['مرحبا',240,1280,'#06b6d4'],['Sawubona',590,1320,'#e11d48'],['안녕하세요',880,1280,'#84cc16'],['Merhaba',360,1440,'#6366f1'],['Jambo',760,1450,'#f43f5e']];
+$('chips').innerHTML = CHIPS.map(([w, x, y, c], i) => `<div class="chip" id="ch${i}" style="background:${c};box-shadow:0 18px 50px ${c}66">${w}</div>`).join('');
+
+$('burst').innerHTML = Array.from({length: 30}, (_, i) => `<div class="dot" id="bu${i}" style="width:${10+rnd(i+50)*14}px;height:${10+rnd(i+50)*14}px;background:${['#fde047','#f472b6','#a78bfa','#67e8f9'][i%4]};opacity:0"></div>`).join('');
+$('sparks').innerHTML = Array.from({length: 18}, (_, i) => `<div class="abs" id="sp${i}" style="font-size:${30+rnd(i+70)*40}px;color:${['#fde047','#f9a8d4','#c4b5fd','#ffffff'][i%4]};opacity:0">✦</div>`).join('');
+
+/* phone screens */
+function screenHTML(kind) {
+  const S = {
+    ocean: ['linear-gradient(180deg,#1565c0,#0a2f6b 55%,#020b1f)','🐙','Octopuses have','THREE HEARTS 💙','@facts.daily'],
+    history: ['linear-gradient(180deg,#b45309,#451a03)','🏛️','5 history','MYSTERIES','@history.unlocked'],
+    facts: ['linear-gradient(180deg,#7c3aed,#1e1b4b)','🤯','Facts that sound','FAKE (BUT AREN’T)','@mind.blown'],
+    money: ['linear-gradient(180deg,#059669,#022c22)','💸','Money tip','#12: PAY YOURSELF FIRST','@smart.money'],
+    ad: ['linear-gradient(180deg,#ef4444,#7c2d12)','🔥','This week only','50% OFF','@your.brand'],
+  }[kind];
+  const rays = kind === 'ocean' ? [-18, 4, 22].map((r, i) => `<div class="ray" style="left:${80 + i * 130}px;transform:rotate(${r}deg)"></div>`).join('') : '';
+  const bubs = Array.from({length: 12}, (_, i) => `<div class="bub" data-i="${i}" style="width:${14+rnd(i+30)*30}px;height:${14+rnd(i+30)*30}px"></div>`).join('');
+  return `<div class="notch"></div><div class="screen" style="background:${S[0]}">${rays}${bubs}
+    <div class="handle">${S[4]}</div>
+    <div class="cx emoji floaty" style="top:250px;font-size:240px">${S[1]}</div>
+    <div class="scap" style="top:600px;font-size:44px;opacity:.95">${S[2]}</div>
+    <div class="scap yl" style="top:660px;font-size:${S[3].length > 14 ? 50 : 72}px">${S[3]}</div>
+    ${kind === 'ad' ? '<div class="cx" style="top:820px"><span style="display:inline-block;padding:18px 44px;border-radius:40px;background:#fff;color:#7c2d12;font-size:38px;font-weight:900">Shop now</span></div>' : ''}
+    <div class="prog"><i></i></div></div>`;
+}
+$('heroPhone').innerHTML = screenHTML('ocean');
+const GRID = [['history','FACELESS CHANNELS',150,280,-1,19.72],['facts','TIKTOKS',630,280,1,20.76],['money','REELS',150,960,-1,21.52],['ad','ADS',630,960,1,22.28]];
+$('pgrid').innerHTML = GRID.map(([k, lab, x, y], i) => `
+  <div class="phone" id="gp${i}" style="left:${x}px;top:${y}px;opacity:0">${screenHTML(k)}</div>
+  <div class="label" id="gl${i}" style="opacity:0">${lab}</div>`).join('');
+
+function animScreen(root, t, seed) {
+  root.querySelectorAll('.bub').forEach(b => {
+    const i = +b.dataset.i, sp = 90 + rnd(i + seed) * 120;
+    const y = 1000 - ((t * sp + rnd(i + 7 + seed) * 1000) % 1100);
+    css(b, {left: (30 + rnd(i + 3 + seed) * 400 + Math.sin(t * 2 + i) * 12) + 'px', top: y + 'px'});
+  });
+  const f = root.querySelector('.floaty');
+  if (f) f.style.transform = `translateY(${Math.sin(t * 2.4 + seed) * 18}px) rotate(${Math.sin(t * 1.7 + seed) * 6}deg)`;
+  const pr = root.querySelector('.prog i');
+  if (pr) pr.style.width = ((t * 9 + seed * 13) % 100) + '%';
+  root.querySelectorAll('.ray').forEach((r, i) => r.style.opacity = 0.5 + 0.5 * Math.sin(t * 1.5 + i * 2));
+}
+
+/* ---------- timeline ---------- */
+const SCENES = [['s1', 0, T(1.45)], ['s2', T(1.45), T(6.2)], ['s3', T(6.2), T(9.64)], ['s4', T(9.64), T(11.6)],
+  ['s5', T(11.6), T(15.55)], ['s6', T(15.55), T(19.66)], ['s7', T(19.66), T(24.58)], ['s8', T(24.58), DUR + 1]];
+const IMPACTS = [[0.16, 26], [0.48, 14], [6.32, 16], [7.28, 16], [8.24, 16], [15.92, 34], [24.88, 18]];
+const FLASHES = [[0.16, 0.45], [15.92, 0.95], [24.88, 0.4]];
+const WORDS = Array.from(document.querySelectorAll('.w[data-t]'));
+const TYPED = 'Make a 30-second video: why octopuses are basically aliens 🐙';
+
+window.renderAt = function (t) {
+  const fr = Math.round(t * FPS);
+
+  /* background */
+  css($('b1'), {left: (-250 + Math.sin(t * .45) * 220) + 'px', top: (-150 + Math.cos(t * .35) * 160) + 'px', opacity: .55});
+  css($('b2'), {left: (450 + Math.cos(t * .4) * 220) + 'px', top: (700 + Math.sin(t * .5) * 220) + 'px', opacity: .42});
+  css($('b3'), {left: (-350 + Math.sin(t * .3 + 2) * 200) + 'px', top: (1250 + Math.cos(t * .45) * 200) + 'px', opacity: .38});
+  css($('b4'), {left: (500 + Math.sin(t * .5 + 1) * 160) + 'px', top: (100 + Math.cos(t * .3) * 140) + 'px', opacity: t > T(24.5) ? .45 * P(t, T(24.6), .5) : 0});
+  $('gridbg').style.transform = `translateY(${(t * 30) % 90}px)`;
+  for (let i = 0; i < 40; i++) {
+    const sp = 20 + rnd(i + 5) * 50;
+    css($('d' + i), {left: (rnd(i) * 1080 + Math.sin(t * .6 + i) * 20) + 'px', top: (1960 - ((t * sp + rnd(i + 1) * 1960) % 2000)) + 'px', opacity: .12 + rnd(i + 2) * .3});
+  }
+  let tint = 0;
+  for (const s of [6.32, 7.28, 8.24]) if (t >= T(s)) tint = Math.max(tint, .9 * Math.exp(-(t - T(s)) * 5));
+  $('tint').style.opacity = tint;
+
+  /* scenes + transitions */
+  for (let k = 0; k < SCENES.length; k++) {
+    const [id, s, e] = SCENES[k];
+    const el = $(id);
+    let a = 1, sc = 1, bl = 0;
+    if (k > 0) { const x = P(t, s, .2); a = Math.min(a, x); sc *= lerp(.84, 1, ex(x)); bl = Math.max(bl, (1 - x) * 16); }
+    if (k < SCENES.length - 1) { const y = P(t, e - .04, .18); a = Math.min(a, 1 - y); sc *= lerp(1, 1.25, y * y); bl = Math.max(bl, y * 16); }
+    if (t < s || t > e + .16) a = 0;
+    css(el, {opacity: a, transform: `scale(${sc})`, filter: bl > .3 ? `blur(${bl}px)` : 'none', display: a > 0 ? 'block' : 'none'});
+  }
+
+  /* generic word pops */
+  for (const w of WORDS) {
+    const x = P(t, T(+w.dataset.t) - .04, .22);
+    css(w, {opacity: x > 0 ? Math.min(1, x * 3) : 0, transform: `translateY(${(1 - eo(x)) * 50}px) scale(${lerp(.7, 1, eb(x))})`});
+  }
+
+  /* S1 */
+  const st = T(.16), V = 3800;
+  const y = t < st ? t * V : st * V + V * (Math.min(t - st, .14) - Math.min(t - st, .14) ** 2 / .28);
+  css($('feed'), {transform: `translateY(${-y + 160}px)`, filter: t < st ? 'blur(3px)' : 'none'});
+  $('feedDim').style.opacity = .78 * eo(P(t, st, .12));
+  { const x = P(t, st, .28); css($('hand'), {opacity: x > 0 ? 1 : 0, transform: `scale(${lerp(2.4, 1, eb(x))}) rotate(${lerp(-30, -10, eo(x)) + Math.sin(t * 6) * 3}deg)`}); }
+  { const x = P(t, st, .18), g = (t >= st - .03 && t < st + .32) ? 1 - P(t, st, .32) : 0;
+    const sc = lerp(2.6, 1, ex(x)), o = x > 0 ? 1 : 0;
+    css($('stopW'), {opacity: o, transform: `scale(${sc})`});
+    css($('stopR'), {opacity: o * (g > 0 ? 1 : 0), transform: `translate(${(rnd(fr) - .5) * 60 * g - 10 * g}px,${(rnd(fr + 3) - .5) * 24 * g}px) scale(${sc})`});
+    css($('stopC'), {opacity: o * (g > 0 ? 1 : 0), transform: `translate(${(rnd(fr + 7) - .5) * 60 * g + 10 * g}px,${(rnd(fr + 9) - .5) * 24 * g}px) scale(${sc})`}); }
+  { const x = P(t, T(.48), .2); css($('scrollW'), {opacity: x > 0 ? 1 : 0, transform: `scale(${lerp(2.2, 1, ex(x))})`}); }
+
+  /* S2 */
+  { const x = P(t, T(3.52) - .05, .4); css($('tileA'), {opacity: x > 0 ? 1 : 0, transform: `translateY(${(1 - ex(x)) * 260}px) rotate(${lerp(-10, 0, eo(x))}deg) scale(${lerp(.6, 1, eb(x))})`}); }
+  document.querySelectorAll('.docl').forEach((l, i) => l.style.width = (eo(P(t, T(3.65) + i * .1, .3)) * [100, 92, 96, 60][i]) + '%');
+  { const x = P(t, T(4.96) - .05, .4); css($('tileB'), {opacity: x > 0 ? 1 : 0, transform: `translateY(${(1 - ex(x)) * 260}px) rotate(${lerp(10, 0, eo(x))}deg) scale(${lerp(.6, 1, eb(x))})`}); }
+  $('camSlash').style.width = (eo(P(t, T(5.4), .22)) * 250) + 'px';
+
+  /* S3 */
+  $('forget').style.opacity = P(t, T(6.2), .2);
+  [[6.32, 6.95], [7.28, 7.92], [8.24, 9.1]].forEach(([s, k], i) => {
+    const x = P(t, T(s) - .04, .3);
+    css($('r' + (i + 1)), {opacity: x > 0 ? 1 : 0, transform: `translateX(${(1 - ex(x)) * 1100}px) skewX(${(1 - ex(x)) * -14}deg)`});
+    $('k' + (i + 1)).style.width = (eo(P(t, T(k), .2)) * 900) + 'px';
+  });
+
+  /* S4 */
+  { const x = P(t, T(9.64), .35); css($('editor'), {opacity: x > 0 ? 1 : 0, transform: `translateY(${(1 - ex(x)) * 160}px) scale(${lerp(.9, 1, ex(x))})`}); }
+  { const chars = Array.from(TYPED), n = Math.floor(chars.length * P(t, T(9.72), 1.4));
+    const typing = t > T(9.72) && t < T(11.15);
+    const cur = (typing || fr % 16 < 8) ? '<span style="display:inline-block;width:30px;height:62px;background:#a78bfa;vertical-align:-10px;margin-left:4px"></span>' : '';
+    $('typed').innerHTML = chars.slice(0, n).join('').replace('octopuses', '<span style="color:#f9a8d4">octopuses</span>') + cur; }
+  { const x = P(t, T(10.9), .3), pr = t > T(11.25) ? Math.exp(-(t - T(11.25)) * 8) * Math.sin((t - T(11.25)) * 30) : 0;
+    css($('genBtn'), {opacity: x > 0 ? 1 : 0, transform: `translateY(${(1 - ex(x)) * 120}px) scale(${lerp(.8, 1, eb(x)) - pr * .06})`,
+      boxShadow: `0 0 ${t > T(11.25) ? 90 : 40}px rgba(236,72,153,${t > T(11.25) ? .9 : .45})`}); }
+
+  /* S5 */
+  { const out = P(t, T(13.86), .24);
+    css($('v1'), {opacity: 1 - out, transform: `scale(${lerp(1, .88, out)})`});
+    const x = ex(P(t, T(11.66), .85)), pitch = 160;
+    $('vlist').style.transform = `translateY(${lerp(150, 150 - SEL * pitch, x)}px)`;
+    const sel = P(t, T(12.35), .2);
+    for (let i = 0; i < VOICES.length; i++) {
+      const c = $('vc' + i), on = i === SEL ? sel : 0;
+      css(c, {borderColor: on ? `rgba(167,139,250,${on})` : 'rgba(255,255,255,.16)', background: on ? `linear-gradient(160deg,rgba(139,92,246,${.45 * on}),rgba(236,72,153,${.25 * on}))` : '', transform: `scale(${1 + .04 * on})`});
+      c.querySelector('.vchk').style.opacity = on;
+    }
+    const act = P(t, T(12.3), .3);
+    for (let i = 0; i < 44; i++) {
+      const h = 14 + act * 140 * Math.abs(Math.sin(t * 9 + i * .55) * Math.sin(t * 4.1 + i * .23));
+      $('wb' + i).style.height = h + 'px';
+    }
+    $('v2').style.opacity = P(t, T(13.92), .2);
+    const n = Math.round(80 * eo(P(t, T(14.12), .5)));
+    const cx = P(t, T(14.62), .25);
+    css($('count'), {transform: `scale(${n >= 80 ? lerp(1.25, 1, eb(cx)) : lerp(.8, 1, P(t, T(14.12), .5))})`});
+    $('count').textContent = n + (n >= 80 ? '+' : '');
+    CHIPS.forEach(([w, px, py], i) => {
+      const q = P(t, T(14.02) + i * .055, .4), ch = $('ch' + i);
+      const X = lerp(540, px, ex(q)) + Math.sin(t * 1.3 + i) * 10, Y = lerp(780, py, ex(q)) + Math.cos(t * 1.1 + i) * 10;
+      css(ch, {opacity: q > 0 ? 1 : 0, left: X + 'px', top: Y + 'px', transform: `translate(-50%,-50%) scale(${lerp(.2, 1, eb(q))}) rotate(${(rnd(i) - .5) * 12}deg)`});
+    });
+  }
+
+  /* S6 */
+  { const b = T(15.92);
+    $('andW').parentElement.style.opacity = t < b ? 1 : 0;
+    const x = P(t, b, .22), up = P(t, T(16.45), .45);
+    css($('boom'), {opacity: x > 0 ? 1 : 0, transform: `translateY(${lerp(0, -650, eo(up))}px) scale(${lerp(3.2, 1, ex(x)) * lerp(1, .36, eo(up))})`});
+    [['ring1', 0], ['ring2', .07]].forEach(([id, d]) => { const r = P(t, b + d, .6); css($(id), {opacity: r > 0 && r < 1 ? 1 - r : 0, transform: `scale(${lerp(.2, 4.5, eo(r))})`}); });
+    for (let i = 0; i < 30; i++) {
+      const r = P(t, b, .8), a = i / 30 * Math.PI * 2 + rnd(i) * .3, d = eo(r) * (500 + rnd(i + 20) * 500);
+      css($('bu' + i), {left: (540 + Math.cos(a) * d) + 'px', top: (900 + Math.sin(a) * d) + 'px', opacity: r > 0 && r < 1 ? 1 - r : 0});
+    }
+    const ph = P(t, T(16.35), .55);
+    css($('heroPhone'), {opacity: ph > 0 ? 1 : 0, transform: `translateY(${(1 - ex(ph)) * 1500}px) rotate(${(1 - ex(ph)) * 8}deg)`});
+    animScreen($('heroPhone'), t, 1);
+    [[16.72, -1], [17.44, 1], [18.16, -1]].forEach(([s, dir], i) => {
+      const q = P(t, T(s) - .03, .32);
+      css($('p' + (i + 1)), {opacity: q > 0 ? 1 : 0, transform: `translateX(${(1 - ex(q)) * 500 * dir}px) scale(${lerp(.6, 1, eb(q))})`});
+    });
+    const dn = P(t, T(19.04) - .02, .22);
+    css($('done'), {opacity: dn > 0 ? 1 : 0, transform: `scale(${lerp(2.6, 1, ex(dn))}) rotate(${lerp(-14, -5, eo(dn))}deg)`});
+  }
+
+  /* S7 */
+  { const dim = P(t, T(22.78), .3);
+    css($('pgrid'), {opacity: lerp(1, .25, dim), filter: dim > .02 ? `blur(${dim * 12}px)` : 'none', transform: `scale(${lerp(1, .93, dim)})`});
+    GRID.forEach(([k, lab, x0, y0, dir, s], i) => {
+      const q = P(t, T(s) - .05, .4), ph = $('gp' + i), lb = $('gl' + i);
+      css(ph, {opacity: q > 0 ? 1 : 0, transform: `translateX(${(1 - ex(q)) * 900 * dir}px) rotate(${(1 - ex(q)) * 22 * dir}deg) scale(.6)`});
+      animScreen(ph, t, i + 2);
+      const lq = P(t, T(s) + .08, .3);
+      css(lb, {left: (x0 + 150) + 'px', top: (y0 + 560) + 'px', opacity: lq > 0 ? 1 : 0, transform: `translate(-50%,0) scale(${lerp(.4, 1, eb(lq))})`});
+    });
+    const sw = P(t, T(22.84) - .05, .3);
+    css($('stopwatch'), {opacity: sw > 0 ? 1 : 0, transform: `scale(${lerp(.3, 1, eb(sw))}) rotate(${Math.sin(t * 14) * 8 * (1 - P(t, T(23.6), .6))}deg)`});
+    $('dayStrike').style.width = (eo(P(t, T(24.28), .18)) * 105) + '%';
+  }
+
+  /* S8 */
+  { const lg = P(t, T(24.88) - .02, .28);
+    css($('logo'), {opacity: lg > 0 ? 1 : 0, transform: `scale(${lerp(2.4, 1, ex(lg)) * (1 + .015 * Math.sin(t * 5))})`, filter: `drop-shadow(0 0 ${40 + 20 * Math.sin(t * 4)}px rgba(236,72,153,.55))`});
+    $('ctaGlow').style.transform = `scale(${1 + .06 * Math.sin(t * 3)})`;
+    const fq = P(t, T(25.28) - .02, .3);
+    css($('free'), {opacity: fq > 0 ? 1 : 0, transform: `scale(${lerp(2.2, 1, ex(fq))}) rotate(${lerp(-20, -5, eo(fq))}deg)`});
+    const bq = P(t, T(25.92) - .03, .3);
+    css($('bio'), {opacity: bq > 0 ? 1 : 0, transform: `translateY(${(1 - ex(bq)) * 140}px) scale(${lerp(.7, 1, eb(bq)) * (t > T(26.4) ? 1 + .035 * Math.sin((t - T(26.4)) * 7) : 1)})`});
+    const rp = t > T(26.3) ? ((t - T(26.3)) % 1.1) / 1.1 : -1;
+    css($('bioRing'), {opacity: rp >= 0 ? (1 - rp) * .8 : 0, transform: `scale(${1 + rp * .35}, ${1 + rp * .7})`});
+    $('disc').style.opacity = .9 * P(t, T(26.4), .4);
+    for (let i = 0; i < 18; i++) {
+      const a = rnd(i + 40) * Math.PI * 2, r = 330 + rnd(i + 41) * 220, tw = Math.max(0, Math.sin(t * 3 + i * 1.7));
+      css($('sp' + i), {left: (540 + Math.cos(a) * r * 1.15) + 'px', top: (720 + Math.sin(a) * r * .75) + 'px', opacity: P(t, T(24.95) + i * .03, .3) * tw, transform: `rotate(${t * 40 + i * 20}deg) scale(${.6 + tw * .5})`});
+    }
+  }
+
+  /* camera shake + flash */
+  let sx = 0, sy = 0, rz = 0;
+  for (const [it, amp] of IMPACTS) { const d = t - T(it); if (d >= 0 && d < .4) { const a = amp * Math.exp(-d * 12); sx += a * Math.sin(d * 95); sy += a * Math.cos(d * 77); rz += a * .03 * Math.sin(d * 60); } }
+  $('stage').style.transform = `translate(${sx}px,${sy}px) rotate(${rz}deg)`;
+  let fl = 0;
+  for (const [ft, pk] of FLASHES) { const d = t - T(ft); if (d >= 0) fl = Math.max(fl, pk * Math.exp(-d * 11)); }
+  $('flash').style.opacity = fl;
+};
+window.renderAt(0);
+</script>
+</body>
+</html>
