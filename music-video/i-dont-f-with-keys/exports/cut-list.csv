@@ -1,0 +1,15 @@
+shot,scene_id,source_file,start_s,end_s,start_frame,end_frame,song_in_s,song_out_s,move,accent_hit_s,note
+1,s01-hero-a,IMG_4213.png,0.000,1.600,0,48,78.032,79.632,push,,"Hero stage: on the truck roof. Hook downbeat (title line, proposed)."
+2,s02-buttons,52BEF101-F5D7-4D79-ACE3-27B488EF8DD4.png,1.600,3.200,48,96,79.632,81.232,punch,2.433333,"Push-button close-up on ""I only use buttons"" (proposed 79.63 s). Punch on the press accent."
+3,s03-skate,IMG_4210.png,3.200,6.200,96,186,81.232,84.232,track,,"Three boards, low track. Kickflip bar (proposed 81.24 s)."
+4,w1-whip-in,IMG_4210.png -> IMG_4214.png,6.200,6.733,186,202,84.232,84.765,whip,,Whip left into the silver car; peak velocity on the b16 accent.
+5,s04-car,IMG_4214.png,6.733,7.800,202,234,84.765,85.832,car,,"Silver open-frame car, tracking alongside (moving transition)."
+6,w2-whip-out,IMG_4214.png -> IMG_4209.png,7.800,8.333,234,250,85.832,86.365,whip,,Whip left out of the car into the lean-in; peak velocity on b20.
+7,s05-lean-in,IMG_4209.png,8.333,9.667,250,290,86.365,87.699,hold,,Tight lean-in: deliberate hold.
+8,s06-hero-b,IMG_4213.png,9.667,12.900,290,387,87.699,90.932,punch,11.333333,Hero returns (hook second half). Punch as the hand comes down on b28.
+9,s07-actresses,73DBD861-D301-4F7B-A4CC-35930B11C67B.png,12.900,16.133,387,484,90.932,94.165,hold,,"Actresses-only cutaway: deliberate hold, the breath."
+10,s08-closeup,IMG_4215.png,16.133,17.733,484,532,94.165,95.765,push,,Close-up at the basalt coast.
+11,s09-shore,7848BF0A-558A-41FA-8D58-12E69D35B043.png,17.733,19.300,532,579,95.765,97.332,track,,"Rocky shore, on the hardest hit of the hook (b44)."
+12,s10-dance,3C2607DE-F600-43A5-A008-34DEF6A56BF6.png,19.300,20.933,579,628,97.332,98.965,track,,"Blue-hour plaza, lateral track."
+13,s11-saltflat,78FD6665-6CDD-42B2-B54C-EE27A2F43148.png,20.933,22.567,628,677,98.965,100.599,push,,"Salt flat, everyone walking in."
+14,s12-hero-c,IMG_4213.png,22.567,25.000,677,750,100.599,103.032,slam,23.366667,"Hero stage closes: push into b58, slam, hold to the end."

@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s10-dance-shot { position: absolute; inset: 0; overflow: hidden; }
+    #s10-dance-cam, #s10-dance-shot .shake { position: absolute; inset: 0; }
+    #s10-dance-cam { transform-origin: 52% 40%; }
+    #s10-dance-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <!-- Blue-hour plaza, lateral track. -->
+  <div id="root" data-composition-id="s10-dance" data-width="1080" data-height="1920">
+    <div id="s10-dance-shot" class="clip" data-start="0" data-duration="1.633333" data-track-index="0">
+      <div id="s10-dance-cam" data-layout-allow-overflow><img id="s10-dance-img" src="assets/stills/3C2607DE-F600-43A5-A008-34DEF6A56BF6.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var HIT = 0.0; // local seconds of the accent hit
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-dance-cam", { x: 30, y: 0, scale: 1.03 }, { x: -30, y: 0, scale: 1.03, duration: 1.5833, ease: "power2.inOut" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s10-dance"] = tl;
+    })();
+  </script>
+</template>

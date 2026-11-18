@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>I Don't F With Keys: hook preview</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      25 s vertical preview of the hook (song 78.032 -> 103.032 s). Text-free, no lip-sync.
+      One scene per shot (compositions/), hard cuts on the beat grid, two whips through the
+      silver car. Cue times and evidence: SPEC.md. Lyric cues are PROPOSED (not verified).
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25"
+      data-width="1080" data-height="1920" data-fps="30">
+      <div id="s01-hero-a" data-composition-id="s01-hero-a" data-composition-src="compositions/s01-hero-a.html"
+        data-start="0.0" data-duration="1.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s02-buttons" data-composition-id="s02-buttons" data-composition-src="compositions/s02-buttons.html"
+        data-start="1.6" data-duration="1.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s03-skate" data-composition-id="s03-skate" data-composition-src="compositions/s03-skate.html"
+        data-start="3.2" data-duration="3.0" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="w1-whip-in" data-composition-id="w1-whip-in" data-composition-src="compositions/w1-whip-in.html"
+        data-start="6.2" data-duration="0.533333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s04-car" data-composition-id="s04-car" data-composition-src="compositions/s04-car.html"
+        data-start="6.733333" data-duration="1.066667" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="w2-whip-out" data-composition-id="w2-whip-out" data-composition-src="compositions/w2-whip-out.html"
+        data-start="7.8" data-duration="0.533333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s05-lean-in" data-composition-id="s05-lean-in" data-composition-src="compositions/s05-lean-in.html"
+        data-start="8.333333" data-duration="1.333333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" data-hold="true"></div>
+      <div id="s06-hero-b" data-composition-id="s06-hero-b" data-composition-src="compositions/s06-hero-b.html"
+        data-start="9.666667" data-duration="3.233333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s07-actresses" data-composition-id="s07-actresses" data-composition-src="compositions/s07-actresses.html"
+        data-start="12.9" data-duration="3.233333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" data-hold="true"></div>
+      <div id="s08-closeup" data-composition-id="s08-closeup" data-composition-src="compositions/s08-closeup.html"
+        data-start="16.133333" data-duration="1.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s09-shore" data-composition-id="s09-shore" data-composition-src="compositions/s09-shore.html"
+        data-start="17.733333" data-duration="1.566667" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s10-dance" data-composition-id="s10-dance" data-composition-src="compositions/s10-dance.html"
+        data-start="19.3" data-duration="1.633333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s11-saltflat" data-composition-id="s11-saltflat" data-composition-src="compositions/s11-saltflat.html"
+        data-start="20.933333" data-duration="1.633333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="s12-hero-c" data-composition-id="s12-hero-c" data-composition-src="compositions/s12-hero-c.html"
+        data-start="22.566667" data-duration="2.433333" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <audio id="song" class="clip" src="assets/audio/I_Dont_F_With_Keys.wav"
+        data-start="0" data-duration="25" data-media-start="78.032"
+        data-volume="1" data-fade-out="0.4" data-track-index="2" data-timeline-role="music"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

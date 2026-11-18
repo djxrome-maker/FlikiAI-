@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s06-hero-b-shot { position: absolute; inset: 0; overflow: hidden; }
+    #s06-hero-b-cam, #s06-hero-b-shot .shake { position: absolute; inset: 0; }
+    #s06-hero-b-cam { transform-origin: 50% 16%; }
+    #s06-hero-b-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <!-- Hero returns (hook second half). Punch as the hand comes down on b28. -->
+  <div id="root" data-composition-id="s06-hero-b" data-width="1080" data-height="1920">
+    <div id="s06-hero-b-shot" class="clip" data-start="0" data-duration="3.233333" data-track-index="0">
+      <div id="s06-hero-b-cam" data-layout-allow-overflow><img id="s06-hero-b-img" src="assets/stills/IMG_4213.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var HIT = 1.666667; // local seconds of the accent hit
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-hero-b-cam", { scale: 1.04 }, { scale: 1.06, duration: HIT, ease: "sine.inOut" }, 0);
+      tl.set("#s06-hero-b-cam", { scale: 1.16 }, HIT); // 0 ms hit on the accent, then dead still
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06-hero-b"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s04-car-shot { position: absolute; inset: 0; overflow: hidden; }
+    #s04-car-cam, #s04-car-shot .shake { position: absolute; inset: 0; }
+    #s04-car-cam { transform-origin: 50% 40%; }
+    #s04-car-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <!-- Silver open-frame car, tracking alongside (moving transition). -->
+  <div id="root" data-composition-id="s04-car" data-width="1080" data-height="1920">
+    <div id="s04-car-shot" class="clip" data-start="0" data-duration="1.066667" data-track-index="0">
+      <div id="s04-car-shake" class="shake"><div id="s04-car-cam" data-layout-allow-overflow><img id="s04-car-img" src="assets/stills/IMG_4214.png" alt="" /></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var HIT = 0.0; // local seconds of the accent hit
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s04-car-cam", { x: 0, scale: 1.04 }, { x: -36, scale: 1.04, duration: 1.0667, ease: "none" }, 0);
+      // road vibration: 0 -> 1.5 px and back, 16 half-cycles, ends at 0 so the whip panel matches
+      tl.fromTo("#s04-car-shake", { y: 0 }, { y: 1.5, duration: 0.06667, ease: "sine.inOut", yoyo: true, repeat: 15 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04-car"] = tl;
+    })();
+  </script>
+</template>

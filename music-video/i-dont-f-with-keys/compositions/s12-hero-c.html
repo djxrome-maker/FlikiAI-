@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s12-hero-c-shot { position: absolute; inset: 0; overflow: hidden; }
+    #s12-hero-c-cam, #s12-hero-c-shot .shake { position: absolute; inset: 0; }
+    #s12-hero-c-cam { transform-origin: 50% 16%; }
+    #s12-hero-c-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <!-- Hero stage closes: push into b58, slam, hold to the end. -->
+  <div id="root" data-composition-id="s12-hero-c" data-width="1080" data-height="1920">
+    <div id="s12-hero-c-shot" class="clip" data-start="0" data-duration="2.433333" data-track-index="0">
+      <div id="s12-hero-c-cam" data-layout-allow-overflow><img id="s12-hero-c-img" src="assets/stills/IMG_4213.png" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var HIT = 0.8; // local seconds of the accent hit
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s12-hero-c-cam", { scale: 1.0 }, { scale: 1.06, duration: HIT, ease: "power2.in" }, 0);
+      tl.set("#s12-hero-c-cam", { scale: 1.14 }, HIT); // 0 ms hit on the accent, then dead still
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s12-hero-c"] = tl;
+    })();
+  </script>
+</template>

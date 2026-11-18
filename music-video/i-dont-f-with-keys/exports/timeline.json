@@ -1,0 +1,336 @@
+{
+  "title": "I Don't F With Keys: 25 s hook preview",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 25.0,
+  "audio": {
+    "file": "assets/audio/I_Dont_F_With_Keys.wav",
+    "song_in": 78.032,
+    "song_out": 103.032,
+    "fade_out": 0.4
+  },
+  "hook": {
+    "song_start": 78.065,
+    "song_end": 103.8,
+    "lines_every_s": 3.218,
+    "repeats_at": 183.6
+  },
+  "lyric_cues_PROPOSED_needs_review": [
+    {
+      "cue": "title line: I don't f with keys",
+      "song": 78.065,
+      "t": 0.033
+    },
+    {
+      "cue": "I only use buttons",
+      "song": 79.63,
+      "t": 1.598
+    },
+    {
+      "cue": "kickflip bar",
+      "song": 81.24,
+      "t": 3.208
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01-hero-a",
+      "source": "IMG_4213.png",
+      "start": 0.0,
+      "end": 1.6,
+      "duration": 1.6,
+      "frames": [
+        0,
+        48
+      ],
+      "song_in": 78.032,
+      "song_out": 79.632,
+      "move": "push",
+      "params": {
+        "s0": 1.0,
+        "s1": 1.04
+      },
+      "note": "Hero stage: on the truck roof. Hook downbeat (title line, proposed)."
+    },
+    {
+      "id": "s02-buttons",
+      "source": "52BEF101-F5D7-4D79-ACE3-27B488EF8DD4.png",
+      "start": 1.6,
+      "end": 3.2,
+      "duration": 1.6,
+      "frames": [
+        48,
+        96
+      ],
+      "song_in": 79.632,
+      "song_out": 81.232,
+      "move": "punch",
+      "params": {
+        "s0": 1.02,
+        "s1": 1.04,
+        "hit": 73,
+        "s2": 1.14
+      },
+      "note": "Push-button close-up on \"I only use buttons\" (proposed 79.63 s). Punch on the press accent.",
+      "accent_hit": {
+        "t": 2.433333,
+        "frame": 73,
+        "song": 80.465
+      }
+    },
+    {
+      "id": "s03-skate",
+      "source": "IMG_4210.png",
+      "start": 3.2,
+      "end": 6.2,
+      "duration": 3.0,
+      "frames": [
+        96,
+        186
+      ],
+      "song_in": 81.232,
+      "song_out": 84.232,
+      "move": "track",
+      "params": {
+        "x0": 24,
+        "x1": -24,
+        "y0": 8,
+        "y1": 0,
+        "s0": 1.03,
+        "s1": 1.07
+      },
+      "note": "Three boards, low track. Kickflip bar (proposed 81.24 s)."
+    },
+    {
+      "id": "w1-whip-in",
+      "source": [
+        "IMG_4210.png",
+        "IMG_4214.png"
+      ],
+      "start": 6.2,
+      "end": 6.733333,
+      "duration": 0.533333,
+      "frames": [
+        186,
+        202
+      ],
+      "song_in": 84.232,
+      "song_out": 84.765,
+      "move": "whip",
+      "params": {},
+      "note": "Whip left into the silver car; peak velocity on the b16 accent."
+    },
+    {
+      "id": "s04-car",
+      "source": "IMG_4214.png",
+      "start": 6.733333,
+      "end": 7.8,
+      "duration": 1.066667,
+      "frames": [
+        202,
+        234
+      ],
+      "song_in": 84.765,
+      "song_out": 85.832,
+      "move": "car",
+      "params": {
+        "x0": 0,
+        "x1": -36,
+        "s": 1.04
+      },
+      "note": "Silver open-frame car, tracking alongside (moving transition)."
+    },
+    {
+      "id": "w2-whip-out",
+      "source": [
+        "IMG_4214.png",
+        "IMG_4209.png"
+      ],
+      "start": 7.8,
+      "end": 8.333333,
+      "duration": 0.533333,
+      "frames": [
+        234,
+        250
+      ],
+      "song_in": 85.832,
+      "song_out": 86.365,
+      "move": "whip",
+      "params": {},
+      "note": "Whip left out of the car into the lean-in; peak velocity on b20."
+    },
+    {
+      "id": "s05-lean-in",
+      "source": "IMG_4209.png",
+      "start": 8.333333,
+      "end": 9.666667,
+      "duration": 1.333333,
+      "frames": [
+        250,
+        290
+      ],
+      "song_in": 86.365,
+      "song_out": 87.699,
+      "move": "hold",
+      "params": {
+        "s": 1.0
+      },
+      "note": "Tight lean-in: deliberate hold."
+    },
+    {
+      "id": "s06-hero-b",
+      "source": "IMG_4213.png",
+      "start": 9.666667,
+      "end": 12.9,
+      "duration": 3.233333,
+      "frames": [
+        290,
+        387
+      ],
+      "song_in": 87.699,
+      "song_out": 90.932,
+      "move": "punch",
+      "params": {
+        "s0": 1.04,
+        "s1": 1.06,
+        "hit": 340,
+        "s2": 1.16
+      },
+      "note": "Hero returns (hook second half). Punch as the hand comes down on b28.",
+      "accent_hit": {
+        "t": 11.333333,
+        "frame": 340,
+        "song": 89.365
+      }
+    },
+    {
+      "id": "s07-actresses",
+      "source": "73DBD861-D301-4F7B-A4CC-35930B11C67B.png",
+      "start": 12.9,
+      "end": 16.133333,
+      "duration": 3.233333,
+      "frames": [
+        387,
+        484
+      ],
+      "song_in": 90.932,
+      "song_out": 94.165,
+      "move": "hold",
+      "params": {
+        "s": 1.0
+      },
+      "note": "Actresses-only cutaway: deliberate hold, the breath."
+    },
+    {
+      "id": "s08-closeup",
+      "source": "IMG_4215.png",
+      "start": 16.133333,
+      "end": 17.733333,
+      "duration": 1.6,
+      "frames": [
+        484,
+        532
+      ],
+      "song_in": 94.165,
+      "song_out": 95.765,
+      "move": "push",
+      "params": {
+        "s0": 1.0,
+        "s1": 1.05
+      },
+      "note": "Close-up at the basalt coast."
+    },
+    {
+      "id": "s09-shore",
+      "source": "7848BF0A-558A-41FA-8D58-12E69D35B043.png",
+      "start": 17.733333,
+      "end": 19.3,
+      "duration": 1.566667,
+      "frames": [
+        532,
+        579
+      ],
+      "song_in": 95.765,
+      "song_out": 97.332,
+      "move": "track",
+      "params": {
+        "x0": -20,
+        "x1": 20,
+        "y0": 0,
+        "y1": 0,
+        "s0": 1.02,
+        "s1": 1.05
+      },
+      "note": "Rocky shore, on the hardest hit of the hook (b44)."
+    },
+    {
+      "id": "s10-dance",
+      "source": "3C2607DE-F600-43A5-A008-34DEF6A56BF6.png",
+      "start": 19.3,
+      "end": 20.933333,
+      "duration": 1.633333,
+      "frames": [
+        579,
+        628
+      ],
+      "song_in": 97.332,
+      "song_out": 98.965,
+      "move": "track",
+      "params": {
+        "x0": 30,
+        "x1": -30,
+        "y0": 0,
+        "y1": 0,
+        "s0": 1.03,
+        "s1": 1.03
+      },
+      "note": "Blue-hour plaza, lateral track."
+    },
+    {
+      "id": "s11-saltflat",
+      "source": "78FD6665-6CDD-42B2-B54C-EE27A2F43148.png",
+      "start": 20.933333,
+      "end": 22.566667,
+      "duration": 1.633333,
+      "frames": [
+        628,
+        677
+      ],
+      "song_in": 98.965,
+      "song_out": 100.599,
+      "move": "push",
+      "params": {
+        "s0": 1.0,
+        "s1": 1.05
+      },
+      "note": "Salt flat, everyone walking in."
+    },
+    {
+      "id": "s12-hero-c",
+      "source": "IMG_4213.png",
+      "start": 22.566667,
+      "end": 25.0,
+      "duration": 2.433333,
+      "frames": [
+        677,
+        750
+      ],
+      "song_in": 100.599,
+      "song_out": 103.032,
+      "move": "slam",
+      "params": {
+        "s0": 1.0,
+        "s1": 1.06,
+        "hit": 701,
+        "s2": 1.14
+      },
+      "note": "Hero stage closes: push into b58, slam, hold to the end.",
+      "accent_hit": {
+        "t": 23.366667,
+        "frame": 701,
+        "song": 101.399
+      }
+    }
+  ]
+}

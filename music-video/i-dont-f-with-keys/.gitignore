@@ -1,0 +1,7 @@
+# Unreleased audio, likeness stills and renders stay out of this public repository.
+assets/audio/
+assets/stills/
+renders/
+# HyperFrames local state (snapshots, checks, history)
+.hyperframes/
+node_modules/
